@@ -7,7 +7,7 @@ export default function Projects() {
   return (
     <section className="section-block" id="work">
       <div className="wrap">
-        <SectionHeader num="004" label="selected work" annotation="2024 — 2026 · seven entries" />
+        <SectionHeader num="004" label="selected work" annotation="2024 — 2026 · six entries" />
         <div className="ledger">
           {/* desktop header row — hidden by default, shown at lg+ via CSS */}
           <div className="ledger-head">
@@ -47,16 +47,21 @@ export default function Projects() {
                   <div className="entry-stack flex flex-wrap gap-1.5">
                     {pr.stack.map((s) => <span key={s}>{s}</span>)}
                   </div>
-                  {pr.url && (
-                    <a
-                      href={pr.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mono"
-                      style={{ color: "var(--muted-ink)", textDecoration: "none", marginTop: 4 }}
-                    >
-                      visit ↗
-                    </a>
+                  {pr.links.length > 0 && (
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 mt-1">
+                      {pr.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mono whitespace-nowrap"
+                          style={{ color: "var(--muted-ink)", textDecoration: "none" }}
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </div>
                   )}
                 </div>
               </article>
