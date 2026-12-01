@@ -250,3 +250,53 @@
 .social-link::after { content: ' ↗'; color: var(--accent-ink); }
 .totop { transition: color .2s; }
 .totop:hover { color: var(--accent-ink); }
+
+/* ── Hero avatar ──────────────────────────────────────────────────────── */
+.avatar-stage { display: flex; justify-content: center; perspective: 900px; }
+.avatar-tilt {
+  position: relative; width: 280px; height: 480px; transform-style: preserve-3d;
+}
+@media (min-width: 1024px) { .avatar-tilt { width: 300px; height: 580px; } }
+.avatar-frame {
+  position: absolute; inset: 12% 6% 4%; border: 1px solid var(--line);
+  background: var(--panel); transform: translateZ(-60px);
+}
+.avatar-glow {
+  position: absolute; inset: 0 -10% 10%; transform: translateZ(-30px);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent-ink) 45%, transparent), transparent);
+}
+.avatar-shadow {
+  position: absolute; left: 24%; right: 24%; bottom: 0; height: 22px; border-radius: 50%;
+  background: rgba(0,0,0,.45); filter: blur(10px); transform: translateZ(10px);
+}
+.avatar-figure {
+  position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-end;
+  transform: translateZ(40px);
+}
+.avatar-enter { height: 100%; }
+/* the soft rim keeps the black outfit readable on the dark theme */
+.avatar-img {
+  display: block; height: 100%; width: auto; transform-origin: bottom center;
+  filter: drop-shadow(0 0 1px color-mix(in oklab, var(--ink) 40%, transparent))
+          drop-shadow(0 14px 22px rgba(0,0,0,.35));
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes avatar-in { from { opacity: 0; transform: translateY(40px) scale(.94); } }
+  @keyframes avatar-idle {
+    50% { transform: translateY(-3px) scale(1.008, 1.012) rotate(.5deg); }
+  }
+  .avatar-enter { animation: avatar-in .9s cubic-bezier(.2,.8,.2,1) .2s backwards; }
+  .avatar-img { animation: avatar-idle 4.5s ease-in-out 1.1s infinite; }
+}
+
+/* ── About portrait ───────────────────────────────────────────────────── */
+.avatar-portrait {
+  position: relative; height: 420px; overflow: hidden; border: 1px solid var(--line);
+  background: radial-gradient(circle at 50% 45%,
+    color-mix(in oklab, var(--accent-ink) 35%, var(--panel)), var(--panel) 70%);
+}
+/* the top inset leaves headroom; the figure sits on the bottom edge */
+.avatar-portrait img {
+  object-fit: contain; object-position: bottom center; padding-top: 18px;
+  filter: drop-shadow(0 0 1px color-mix(in oklab, var(--ink) 40%, transparent));
+}
