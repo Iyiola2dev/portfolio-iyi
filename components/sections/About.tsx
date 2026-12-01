@@ -1,7 +1,7 @@
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import SectionHeader from "@/components/shared/SectionHeader";
-import PortraitSlot from "@/components/shared/PortraitSlot";
 import { PORTFOLIO } from "@/lib/content";
+import Image from "next/image";
 
 export default function About() {
   const P = PORTFOLIO;
@@ -42,7 +42,14 @@ export default function About() {
                 background: "var(--panel)", transition: "background .35s ease",
               }}
             >
-              <PortraitSlot />
+              <div className="avatar-portrait">
+                <Image
+                  src="/avatar-portrait.webp"
+                  alt={`3D cartoon portrait of ${P.name}`}
+                  fill
+                  sizes="(min-width: 1024px) 350px, (min-width: 640px) 410px, 90vw"
+                />
+              </div>
               <div className="flex justify-between pt-3">
                 <span className="mono">fig. 01 — the author</span>
                 <span className="mono acc">lagos, ng</span>
